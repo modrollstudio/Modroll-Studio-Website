@@ -30,7 +30,6 @@ function Sigil({ symbol }) {
 export default function Home() {
   useEffect(() => {
     document.title = 'Modroll Studio — Tabletop dice mods for Minecraft';
-    document.querySelector('link[rel="canonical"]').href = 'https://modroll.studio/';
   }, []);
 
   return (
