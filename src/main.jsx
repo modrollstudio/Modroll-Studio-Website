@@ -1,5 +1,5 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import '@fontsource/alegreya-sans/400.css';
 import '@fontsource/alegreya-sans/700.css';
@@ -10,16 +10,16 @@ import App from './App.jsx';
 
 const root = document.getElementById('root');
 const app = (
-  <React.StrictMode>
+  <StrictMode>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  </React.StrictMode>
+  </StrictMode>
 );
 
 // built pages arrive prerendered (scripts/prerender.js); the dev server sends an empty root
 if (root.hasChildNodes()) {
-  ReactDOM.hydrateRoot(root, app);
+  hydrateRoot(root, app);
 } else {
-  ReactDOM.createRoot(root).render(app);
+  createRoot(root).render(app);
 }
