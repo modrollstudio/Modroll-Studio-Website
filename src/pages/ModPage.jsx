@@ -24,10 +24,7 @@ export default function ModPage() {
   const mod = getMod(slug);
 
   useEffect(() => {
-    if (!mod) return;
-    const head = modHead(mod);
-    document.title = head.title;
-    document.querySelector('link[rel="canonical"]').href = head.canonical;
+    if (mod) document.title = modHead(mod).title;
   }, [mod]);
 
   if (!mod) return <NotFound />;

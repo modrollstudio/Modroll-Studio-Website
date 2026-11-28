@@ -6,10 +6,6 @@ export default function FadeInOnScroll({ children, delay = 0, className }) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setShown(true);
-      return;
-    }
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
