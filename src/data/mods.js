@@ -3,6 +3,9 @@ import initiativeIcon from '../assets/initiative-icon.png';
 import checksIcon from '../assets/checks-icon.png';
 import depthsIcon from '../assets/depths-icon.png';
 import horsemanIcon from '../assets/horseman-icon.png';
+import monstersIcon from '../assets/monsters-icon.png';
+import treasuryIcon from '../assets/treasury-icon.png';
+import spellsIcon from '../assets/spells-icon.png';
 import placeholderIcon from '../assets/modroll-glyph.png';
 
 // A mod also needs an icon in src/assets and a URL entry in public/sitemap.xml;
@@ -202,7 +205,7 @@ const mods = [
     slug: 'monsters',
     name: 'Monsters',
     fullName: 'Critfall: Monsters',
-    icon: placeholderIcon,
+    icon: monstersIcon,
     tagline: "Goblins, hobgoblins, dire wolves and a bugbear boss for Minecraft, built on Critfall's d20 engine.",
     status: 'Coming soon',
     mcVersion: '1.21.1',
@@ -284,7 +287,7 @@ const mods = [
     slug: 'treasury',
     name: 'Treasury',
     fullName: 'Critfall: Treasury',
-    icon: placeholderIcon,
+    icon: treasuryIcon,
     tagline: "Tabletop items for Minecraft, built on Critfall's d20 engine.",
     status: 'Planned',
     mcVersion: '1.21.1',
@@ -299,7 +302,7 @@ const mods = [
     slug: 'spells',
     name: 'Spells',
     fullName: 'Critfall: Spells',
-    icon: placeholderIcon,
+    icon: spellsIcon,
     tagline: "Spellcasting for Minecraft, built on Critfall's d20 engine.",
     status: 'Planned',
     mcVersion: '1.21.1',
