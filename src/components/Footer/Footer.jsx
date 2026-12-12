@@ -14,7 +14,7 @@ export default function Footer() {
           <a href="mailto:hello@modroll.studio">hello@modroll.studio</a>
         </li>
       </ul>
-      <p className={styles.text}>© {new Date().getFullYear()} Modroll Studio · Tabletop dice mods for Minecraft</p>
+      <p className={styles.text}>© {__BUILD_YEAR__} Modroll Studio · Tabletop dice mods for Minecraft</p>
     </footer>
   );
 }
