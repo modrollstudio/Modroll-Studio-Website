@@ -5,8 +5,8 @@ building tabletop-RPG-inspired Minecraft mods.
 
 Static site: **React + SCSS + Vite**, served as Cloudflare Workers static assets.
 Every push to `main` builds and deploys automatically: Cloudflare Workers Builds
-(configured in the Cloudflare dashboard, not in this repo — there is no GitHub
-Action) runs `npm run build` then `npx wrangler deploy`, using `wrangler.jsonc`.
+(configured in the Cloudflare dashboard, not in this repo — no GitHub Action
+deploys) runs `npm run build` then `npx wrangler deploy`, using `wrangler.jsonc`.
 `npm run deploy` does the same from a local checkout, but needs Cloudflare
 credentials first (`npx wrangler login`).
 
@@ -17,7 +17,28 @@ npm install
 npm run dev      # local dev server
 npm run build    # production build → dist/, with every page prerendered to its own HTML (scripts/prerender.js)
 npm run preview  # serve the production build locally
+npm run test:e2e # build, then run the browser tests (first time: npx playwright install chromium)
 ```
+
+## Tests
+
+`npm run test:e2e` builds the site, serves `dist/` with `npx wrangler dev` the way
+Cloudflare does (locally, no login), and runs the Playwright tests in `e2e/` in
+Chromium, once in a desktop window and once in a phone window. They check that:
+
+- every page in the sitemap loads with its canonical URL, one h1 and nothing wider than the screen
+- the Mods menu, the cards and the wordmark move between pages without a full reload
+- unknown URLs get the 404 page with a 404 status, and `public/_redirects` works
+- every internal link and `#anchor` in the built pages points at something that exists, and every page they reach is in `public/sitemap.xml`
+- the footer keeps the build's year when the visitor's clock is already in the next year
+
+Any console error fails a test. If something is already serving port 8799, the
+tests use it instead of building.
+
+CI (`.github/workflows/ci.yml`) runs on every pull request and push to `dev` and
+`main`: the build, `npx wrangler deploy --dry-run` (checks `wrangler.jsonc`,
+deploys nothing), then the browser tests. When they fail, the HTML report is kept
+as the `playwright-report` artifact for 7 days.
 
 ## Structure
 
