@@ -30,6 +30,7 @@ Chromium, once in a desktop window and once in a phone window. They check that:
 - the Mods menu, the cards and the wordmark move between pages without a full reload
 - unknown URLs get the 404 page with a 404 status, and `public/_redirects` works
 - every internal link and `#anchor` in the built pages points at something that exists, and every page they reach is in `public/sitemap.xml`
+- the footer keeps the build's year when the visitor's clock is already in the next year
 
 Any console error fails a test. If something is already serving port 8799, the
 tests use it instead of building.
