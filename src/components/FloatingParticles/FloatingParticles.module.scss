@@ -1,0 +1,55 @@
+.embers,
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.particle {
+  position: absolute;
+  left: var(--left);
+  opacity: 0;
+}
+
+.embers .particle {
+  bottom: -8px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 6px 2px color-mix(in srgb, var(--color-primary) 45%, transparent);
+  animation: rise var(--duration) linear var(--delay) infinite;
+
+  &:nth-child(even) {
+    background: var(--color-ember);
+    box-shadow: 0 0 6px 2px color-mix(in srgb, var(--color-ember) 45%, transparent);
+  }
+}
+@keyframes rise {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  8%   { opacity: 0.85; }
+  55%  { transform: translate(14px, -260px); opacity: 0.45; }
+  90%  { opacity: 0; }
+  100% { transform: translate(-6px, -480px); opacity: 0; }
+}
+
+.snow { container-type: size; }
+.snow .particle {
+  top: -24px;
+  width: calc(var(--size) * 4);
+  height: calc(var(--size) * 4);
+  background: var(--color-text);
+  mask: url('./snowflake.svg') center / contain no-repeat;
+  animation: fall var(--duration) linear var(--delay) infinite;
+}
+@keyframes fall {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  8%   { opacity: 0.85; }
+  50%  { transform: translate(18px, 50cqh) rotate(90deg); }
+  85%  { opacity: 0.6; }
+  100% { transform: translate(-6px, 100cqh) rotate(180deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embers, .snow { display: none; }
+}
