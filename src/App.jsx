@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
+import HolidayMessage from './components/HolidayMessage/HolidayMessage.jsx';
 import Navbar from './components/Navbar/Navbar.jsx';
 import Footer from './components/Footer/Footer.jsx';
 import AskWidget from './components/AskWidget/AskWidget.jsx';
@@ -26,6 +27,7 @@ export default function App() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <ScrollToTop />
+      <HolidayMessage />
       <Navbar />
       <main id="main">
         <Routes>

@@ -7,7 +7,7 @@ import Badge from '../components/Badge/Badge.jsx';
 import Section from '../components/Section/Section.jsx';
 import TypingText from '../components/TypingText/TypingText.jsx';
 import FadeInOnScroll from '../components/FadeInOnScroll/FadeInOnScroll.jsx';
-import FloatingEmbers from '../components/FloatingEmbers/FloatingEmbers.jsx';
+import FloatingParticles from '../components/FloatingParticles/FloatingParticles.jsx';
 import Roadmap from '../components/Roadmap/Roadmap.jsx';
 import mods, { getMod, statusLabel } from '../data/mods.js';
 import roadmap from '../data/roadmap.js';
@@ -44,7 +44,7 @@ export default function Home() {
         subtitle=
         "Modroll Studio is a small independent studio bringing tabletop rules to Minecraft: Critfall for d20 combat, Initiative for turn based encounters, Checks for ability scores and skills, Headless Horseman for a Halloween boss fight and Depths (currently in development) for procedural dungeons."
       >
-        <FloatingEmbers />
+        <FloatingParticles />
         <div className={styles.heroActions}>
           <Button size="lg" to="/#mods">
             Explore our mods

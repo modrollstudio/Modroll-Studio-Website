@@ -7,7 +7,7 @@ import Grid from '../components/Grid/Grid.jsx';
 import Badge from '../components/Badge/Badge.jsx';
 import Section from '../components/Section/Section.jsx';
 import FadeInOnScroll from '../components/FadeInOnScroll/FadeInOnScroll.jsx';
-import FloatingEmbers from '../components/FloatingEmbers/FloatingEmbers.jsx';
+import FloatingParticles from '../components/FloatingParticles/FloatingParticles.jsx';
 import { getMod, isReleased, statusLabel } from '../data/mods.js';
 import { modHead } from '../data/head.js';
 import { hasDocs } from '../data/docs.js';
@@ -48,7 +48,7 @@ export default function ModPage() {
         title={mod.name}
         subtitle={mod.tagline}
       >
-        <FloatingEmbers />
+        <FloatingParticles />
         <div className={styles.badges}>
           <Badge tone="accent">{statusLabel(mod)}</Badge>
           {mod.loaders?.map((loader) => (

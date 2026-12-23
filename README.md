@@ -76,7 +76,7 @@ sends `/api` to port 8787.
 
 - `src/components/` — small presentational components (Button, Card, Grid,
   Navbar, ModMenu, Footer, Header, Section, Badge, TypingText, FadeInOnScroll,
-  FloatingEmbers, Roadmap, DocsSidebar, AskWidget). Plain props and CSS modules, one folder each.
+  FloatingParticles, Roadmap, DocsSidebar, AskWidget). Plain props and CSS modules, one folder each.
 - `src/data/mods.js` — **the mod catalogue.** Adding a mod entry here (slug,
   copy, features, links) creates its nav entry, home card, and `/mods/:slug`
   page. Two manual steps remain: put the mod's icon image in `src/assets/`
