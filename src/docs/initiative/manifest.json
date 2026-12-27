@@ -1,5 +1,5 @@
 {
-  "version": "0.3.6",
+  "version": "0.3.7",
   "repo": "https://github.com/modrollstudio/Initiative",
   "files": [
     "player-guide.md",
@@ -12,5 +12,5 @@
     "config.md",
     "api.md"
   ],
-  "synced": "2026-12-14"
+  "synced": "2026-12-27"
 }
